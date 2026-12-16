@@ -21,4 +21,4 @@ jobs:
       - name: Restore
         run: nuget restore src/DotnetKoeln.STS.sln
       - name: Build
-        run: msbuild src/DotnetKoeln.STS.sln /p:Configuration=Release /m "/p:VSToolsPath=${{ github.workspace }}\src\packages\MSBuild.Microsoft.VisualStudio.Web.targets.14.0.0.3\tools\VSToolsPath"
+        run: msbuild src/DotnetKoeln.STS.sln /p:Configuration=Release /m /p:TargetFrameworkVersion=v4.8 "/p:VSToolsPath=${{ github.workspace }}\src\packages\MSBuild.Microsoft.VisualStudio.Web.targets.14.0.0.3\tools\VSToolsPath"
