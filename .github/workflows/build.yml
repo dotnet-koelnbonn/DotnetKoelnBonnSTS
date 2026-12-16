@@ -1,0 +1,27 @@
+name: build
+
+on:
+  pull_request:
+  push:
+    branches: [fix/dependency-security-updates]
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - uses: nuget/setup-nuget@v2
+      - name: Enable Windows Identity Foundation 3.5
+        shell: pwsh
+        run: Enable-WindowsOptionalFeature -Online -FeatureName Windows-Identity-Foundation -All -NoRestart
+      - name: Restore
+        run: nuget restore src/DotnetKoeln.STS.sln
+      - name: Build
+        run: msbuild src/DotnetKoeln.STS.sln /p:Configuration=Release /m /p:TargetFrameworkVersion=v4.8 "/p:VSToolsPath=${{ github.workspace }}\src\packages\MSBuild.Microsoft.VisualStudio.Web.targets.14.0.0.3\tools\VSToolsPath"
