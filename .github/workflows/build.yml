@@ -3,7 +3,7 @@ name: build
 on:
   pull_request:
   push:
-    branches: [fix/dependency-security-updates]
+    branches: [fix/dependency-security-updates, fix/dependency-code-migration]
   workflow_dispatch:
 
 concurrency:
